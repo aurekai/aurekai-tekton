@@ -1,0 +1,23 @@
+apiVersion: tekton.dev/v1
+kind: Task
+metadata:
+  name: aurekai-semantic-cache-bench
+  labels:
+    app.kubernetes.io/part-of: aurekai
+spec:
+  params:
+    - name: manifest
+      default: "artifact.json"
+    - name: tag
+      default: "latest"
+    - name: model-id
+      default: "default"
+    - name: queries
+      default: "100"
+    - name: version
+      default: "0.8.0-alpha.4"
+  steps:
+    - name: run
+      image: ghcr.io/aurekai/aurekai:0.8.0-alpha.4
+      command: ["/bin/sh", "-c"]
+      args: ["akai cache bench --queries $(params.queries) --json"]
