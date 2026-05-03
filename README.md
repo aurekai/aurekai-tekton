@@ -6,7 +6,7 @@
 
 Aurekai integration surface for Tekton.
 
-Status: planned
+Status: active
 Type: workflow
 
 ## Core Template Set

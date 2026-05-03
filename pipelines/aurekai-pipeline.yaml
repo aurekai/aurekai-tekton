@@ -1,0 +1,17 @@
+apiVersion: tekton.dev/v1
+kind: Pipeline
+metadata:
+  name: aurekai-core-pipeline
+spec:
+  tasks:
+    - name: doctor-deep
+      taskRef:
+        name: aurekai-doctor-deep
+    - name: manifest-verify
+      taskRef:
+        name: aurekai-manifest-verify
+      runAfter: [doctor-deep]
+    - name: release-gate
+      taskRef:
+        name: aurekai-release-gate
+      runAfter: [manifest-verify]
